@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Dapper;
+using Exam;
+using static Exam.Form1;
+
+namespace Exam
+{
+    public partial class Form3 : Form
+    {
+        private bool isGuest;
+        private string username;
+        private int click;
+        public Form3(bool isGuest, string username)
+        {
+            InitializeComponent();
+            this.isGuest = isGuest;
+            this.username = username;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            click++;
+            label1.Text = "Очки: " + click;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (!isGuest)
+            {                  
+                DatabaseRepos.UpdateScore(username, click);
+                MessageBox.Show($"Ваш результат {click} очков!");
+            }
+            Form2 form2 = new Form2(isGuest, username);
+            form2.Show();
+            Hide();
+        }
+
+    }
+}
