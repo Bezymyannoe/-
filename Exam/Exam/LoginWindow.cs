@@ -4,19 +4,21 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Dapper;
+using Exam;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using Exam;
 namespace Exam
 {
-    public partial class Form1 : Form
+    public partial class LoginWindow : Form
     {
-        public Form1()
+        public LoginWindow()
         {
             InitializeComponent();
         }
@@ -56,36 +58,36 @@ namespace Exam
                 }
             }
         }
-        private void button1_Click(object sender, EventArgs e)
+        private void Click_Login(object sender, EventArgs e)
         {
             bool isGuest = false;
-            User user = DatabaseRepos.GetUser(textBox1.Text, textBox2.Text);
+            User user = DatabaseRepos.GetUser(login_textbox.Text, password_textbox.Text);
             if (user == null)
             {
-                User newUser = new User() { Username = textBox1.Text, Password = textBox2.Text };
+                User newUser = new User() { Username = login_textbox.Text, Password = password_textbox.Text };
                 DatabaseRepos.AddNewUser(newUser);
                 MessageBox.Show("Аккаунт создан, нажмите снова кнопку Войти");
                 return;
             }
             else
             {
-                MessageBox.Show($"Добро пожаловать, {textBox1.Text}!");
-                Form2 form2 = new Form2(isGuest, textBox1.Text);
-                form2.Show();
+                MessageBox.Show($"Добро пожаловать, {login_textbox.Text}!");
+                Menu form = new Menu(isGuest, login_textbox.Text);
+                form.Show();
                 Hide();
             }
         }
 
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void Click_Question(object sender, LinkLabelLinkClickedEventArgs e)
         {
             MessageBox.Show("Если вы не зарегистрируетесь, ваш прогресс не будет отображаться в таблице лидеров. Если вас это устраивает, вы можете войти как гость!");
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void Click_Guest(object sender, EventArgs e)
         {
             bool isGuest = true;
             MessageBox.Show("Вы вошли гостем, прогресс не будет отображаться");
-            Form2 form2 = new Form2(isGuest, null);
+            Menu form2 = new Menu(isGuest, null);
             form2.Show();
             Hide();
         }

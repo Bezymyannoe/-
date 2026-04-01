@@ -28,8 +28,6 @@ D:\-\Exam\Exam\bin\Debug\Dapper.dll
 D:\-\Exam\Exam\bin\Debug\Dapper.xml
 D:\-\Exam\Exam\obj\Debug\Exam.csproj.AssemblyReference.cache
 D:\-\Exam\Exam\obj\Debug\Exam.exe.config
-D:\-\Exam\Exam\obj\Debug\Exam.Form1.resources
-D:\-\Exam\Exam\obj\Debug\Exam.Form2.resources
 D:\-\Exam\Exam\obj\Debug\Exam.Form3.resources
 D:\-\Exam\Exam\obj\Debug\Exam.Form4.resources
 D:\-\Exam\Exam\obj\Debug\Exam.Form5.resources
@@ -41,3 +39,5 @@ D:\-\Exam\Exam\obj\Debug\Exam.csproj.CoreCompileInputs.cache
 D:\-\Exam\Exam\obj\Debug\Exam.csproj.Up2Date
 D:\-\Exam\Exam\obj\Debug\Exam.exe
 D:\-\Exam\Exam\obj\Debug\Exam.pdb
+D:\-\Exam\Exam\obj\Debug\Exam.LoginWindow.resources
+D:\-\Exam\Exam\obj\Debug\Exam.Menu.resources

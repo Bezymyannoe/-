@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Dapper;
 using Exam;
-using static Exam.Form1;
+using static Exam.LoginWindow;
 
 namespace Exam
 {
@@ -47,7 +47,7 @@ namespace Exam
                     {
                         DatabaseRepos.UpdateScore(username, 100 - attempts); // Чем меньше попыток, тем больше очков
                     }
-                    Form2 form2 = new Form2(isGuest, username);
+                    Menu form2 = new Menu(isGuest, username);
                     form2.Show();
                     Hide();
                 }

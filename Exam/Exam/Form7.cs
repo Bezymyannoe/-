@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Dapper;
 using Exam;
-using static Exam.Form1;
+using static Exam.LoginWindow;
 
 namespace Exam
 {
@@ -95,7 +95,7 @@ namespace Exam
             {
                 MessageBox.Show($"Игра завершена! Ваш результат: {userScore*10} очков");
             }
-            Form2 form2 = new Form2(isGuest, username);
+            Menu form2 = new Menu(isGuest, username);
             form2.Show();
             Hide();
         }

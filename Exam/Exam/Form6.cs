@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Exam.Form1;
+using static Exam.LoginWindow;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Exam
@@ -90,14 +90,14 @@ namespace Exam
                 {
                     DatabaseRepos.UpdateScore(username, score * 10);
                     MessageBox.Show($"Игра завершена! Ваш результат: {score * 10} очков");
-                    Form2 form2 = new Form2(isGuest, username);
+                    Menu form2 = new Menu(isGuest, username);
                     form2.Show();
                     Hide();
                 }
                 else
                 {
                     MessageBox.Show($"Игра завершена! Ваш результат: {score * 10} очков");
-                    Form2 form2 = new Form2(isGuest, username);
+                    Menu form2 = new Menu(isGuest, username);
                     form2.Show();
                     Hide();
                 }

@@ -8,25 +8,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static Exam.Form1;
+using static Exam.LoginWindow;
 using Dapper;
 
 namespace Exam
 {
 
-    public partial class Form2 : Form
+    public partial class Menu : Form
     {
         private bool isGuest;
         private string username;
 
-        public Form2(bool isGuest, string username)
+        public Menu(bool isGuest, string username)
         {
             InitializeComponent();
             this.isGuest = isGuest;
             this.username = username;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void Click_Clicker(object sender, EventArgs e)
         {
             string username = this.username;
             bool isGuest = false;
@@ -35,12 +35,12 @@ namespace Exam
             Hide();
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void Click_Rules1(object sender, EventArgs e)
         {
             MessageBox.Show("Тут всё просто. Кликайте на кнопку, зарабатывайте очки и поднимайтесь по списку лидеров!");
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void Click_ShowLeaderboard(object sender, EventArgs e)
         {
             string con = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\USER\\source\\repos\\Exam\\Exam\\Database1.mdf;Integrated Security=True";
             string query = "SELECT username, score1 FROM users ORDER BY score1 DESC";
@@ -56,12 +56,12 @@ namespace Exam
                 MessageBox.Show(sb.ToString(), "Таблица лидеров");
             }
         }
-         private void button7_Click(object sender, EventArgs e)
+         private void Click_Rules2(object sender, EventArgs e)
          {
             MessageBox.Show("Угадайте случайно выбранное число от 1 до 100. Если число будет названо неверно, вы узнаете, больше оно, или меньше загаданного числа. Чем меньше попыток потратите, тем больше очков получите!");
          }
         
-        private void button6_Click(object sender, EventArgs e)
+        private void Click_Game2(object sender, EventArgs e)
         {
             string username = this.username;
             bool isGuest = false;
@@ -70,7 +70,7 @@ namespace Exam
             Hide();
         }
         
-        private void button4_Click(object sender, EventArgs e)
+        private void Click_Quit(object sender, EventArgs e)
         {
             foreach (Form form in Application.OpenForms.Cast<Form>().ToList())
             {
@@ -82,12 +82,12 @@ namespace Exam
             Environment.Exit(0); // Принудительное завершение приложения
         }
 
-        private void button8_Click(object sender, EventArgs e)
+        private void Click_Rules3(object sender, EventArgs e)
         {
             MessageBox.Show("После каждого нажатия кнопка будет убегать от вас. Успейте её поймать и получайте очки!");
         }
 
-        private void button5_Click(object sender, EventArgs e)
+        private void Click_Game3(object sender, EventArgs e)
         {
             string username = this.username;
             bool isGuest = false;
@@ -96,12 +96,12 @@ namespace Exam
             Hide();
         }
 
-        private void button10_Click(object sender, EventArgs e)
+        private void Click_Rules5(object sender, EventArgs e)
         {
             MessageBox.Show("Классические камень-ножницы-бумага. Побеждайте и зарабатывайте очки!");
         }
 
-        private void button9_Click(object sender, EventArgs e)
+        private void Click_Game5(object sender, EventArgs e)
         {
             string username = this.username;
             bool isGuest = false;
@@ -110,12 +110,12 @@ namespace Exam
             Hide();
         }
 
-        private void button12_Click(object sender, EventArgs e)
+        private void Click_Rules4(object sender, EventArgs e)
         {
             MessageBox.Show("На экране показывается текст, означающий название цвета, но написанный другим цветом. Выбирайте правильный ответ по цвету текста и получайте очки, но торопитесь, у вас 15 секунд!");
         }
 
-        private void button11_Click(object sender, EventArgs e)
+        private void Click_Game4(object sender, EventArgs e)
         {
             string username = this.username;
             bool isGuest = false;
